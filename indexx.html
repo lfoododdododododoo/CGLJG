@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CG Coding Gratis - Belajar Dari Dasar Sampai Master</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0d0b1a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            padding: 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER DENGAN LABEL CG CODING GRATIS */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 87, 34, 0.15);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 2px solid #ff5722;
+            box-shadow: 0 0 40px rgba(255, 87, 34, 0.3);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Animasi background header */
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 90deg at 50% 50%, #ff5722 0deg, transparent 60deg);
+            animation: rotate 10s linear infinite;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* TEXTLABEL CG CODING GRATIS */
+        .cg-label {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff5722, #ff8c00);
+            color: white;
+            font-size: 2.5em;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 10px 40px;
+            border-radius: 60px;
+            letter-spacing: 5px;
+            box-shadow: 0 0 30px rgba(255, 87, 34, 0.7);
+            margin-bottom: 20px;
+            border: 2px solid #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            transform: scale(1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cg-label:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px #ff5722;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            color: #ffd700;
+            margin: 15px 0;
+            text-shadow: 0 0 15px #ff5722;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 1.1em;
+            letter-spacing: 2px;
+        }
+
+        /* GRID KATEGORI */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: rgba(20, 20, 40, 0.8);
+            border-radius: 25px;
+            padding: 20px;
+            border: 1px solid #333;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            border-color: #ff5722;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 87, 34, 0.3);
+        }
+
+        .category-title {
+            font-size: 1.8em;
+            color: #ff5722;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff5722;
+            padding-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* LIST KONTEN */
+        .content-list {
+            list-style: none;
+        }
+
+        .content-item {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+
+        .content-title {
+            font-size: 1.2em;
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .code-block {
+            background: #0a0a0f;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+            position: relative;
+            border: 1px solid #333;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #00ff9d;
+        }
+
+        /* TOMBOL SALIN */
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            border: 1px solid #ff8c00;
+            z-index: 10;
+        }
+
+        .copy-btn:hover {
+            background: #ff8c00;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ff5722;
+        }
+
+        .copy-btn.copied {
+            background: #4CAF50;
+            border-color: #45a049;
+        }
+
+        /* ICON COPY */
+        .copy-icon {
+            font-size: 14px;
+        }
+
+        /* DESKRIPSI */
+        .description {
+            color: #aaa;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        /* TINGKATAN */
+        .level-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .level-dasar { background: #2196F3; color: white; }
+        .level-menengah { background: #FF9800; color: white; }
+        .level-mahir { background: #f44336; color: white; }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+
+        /* NOTIFIKASI */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.5);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff5722;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER DENGAN LABEL CG CODING GRATIS -->
+        <header>
+            <div class="cg-label">CG CODING GRATIS!</div>
+            <h1>📚 Belajar Coding Dari Dasar Sampai Master</h1>
+            <div class="subtitle">HTML • Python • JavaScript • PHP • Database • Framework</div>
+        </header>
+
+        <!-- NAVIGASI CEPAT -->
+        <div style="text-align: center; margin-bottom: 30px;">
+            <span class="level-badge level-dasar">Dasar</span>
+            <span class="level-badge level-menengah">Menengah</span>
+            <span class="level-badge level-mahir">Mahir</span>
+            <span style="color: #ff5722; margin-left: 15px;">⬇️ Klik °salin° untuk copy kode</span>
+        </div>
+
+        <!-- GRID KATEGORI -->
+        <div class="category-grid">
+            <!-- HTML DASAR -->
+            <div class="category-card">
+                <div class="category-title">🌐 HTML DASAR</div>
+                <ul class="content-list">
+                    <!-- Struktur HTML -->
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-dasar">Dasar</span>
+                            Struktur HTML
+                        </div>
+                        <div class="description">Template dasar dokumen HTML5</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'html-struktur')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="html-struktur" class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Judul Halaman&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;Ini paragraf pertama&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                        </div>
+                    </li>
+
+                    <!-- Form HTML -->
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-menengah">Menengah</span>
+                            Form Login
+                        </div>
+                        <div class="description">Form login dengan CSS sederhana</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'html-form')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="html-form" class="code-block">&lt;form action="login.php" method="POST"&gt;
+    &lt;label&gt;Username:&lt;/label&gt;
+    &lt;input type="text" name="username" required&gt;
+    
+    &lt;label&gt;Password:&lt;/label&gt;
+    &lt;input type="password" name="password" required&gt;
+    
+    &lt;button type="submit"&gt;Login&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;style&gt;
+form {
+    max-width: 300px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+}
+button {
+    background: #ff5722;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+&lt;/style&gt;</pre>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- PYTHON DASAR -->
+            <div class="category-card">
+                <div class="category-title">🐍 PYTHON DASAR</div>
+                <ul class="content-list">
+                    <!-- Python Hello World -->
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-dasar">Dasar</span>
+                            Hello World Python
+                        </div>
+                        <div class="description">Program pertama di Python</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'python-hello')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="python-hello" class="code-block"># Program Hello World
+print("Hello, World!")
+
+# Variabel dan Tipe Data
+nama = "Budi"
+umur = 25
+tinggi = 175.5
+menikah = False
+
+print(f"Nama: {nama}, Umur: {umur}")</pre>
+                        </div>
+                    </li>
+
+                    <!-- Python Loop -->
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-menengah">Menengah</span>
+                            Perulangan Python
+                        </div>
+                        <div class="description">Contoh for loop dan while loop</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'python-loop')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="python-loop" class="code-block"># For Loop
+for i in range(5):
+    print(f"Perulangan ke-{i}")
+
+# While Loop
+angka = 0
+while angka < 5:
+    print(f"Angka: {angka}")
+    angka += 1
+
+# List Comprehension
+kuadrat = [x**2 for x in range(10)]
+print(f"Kuadrat: {kuadrat}")</pre>
+                        </div>
+                    </li>
+
+                    <!-- Python Fungsi -->
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-mahir">Mahir</span>
+                            Fungsi Python
+                        </div>
+                        <div class="description">Membuat fungsi dengan Python</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'python-fungsi')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="python-fungsi" class="code-block">def hitung_luas(panjang, lebar):
+    """Fungsi menghitung luas persegi panjang"""
+    return panjang * lebar
+
+def sapa(nama, pesan="Halo"):
+    """Fungsi dengan parameter default"""
+    return f"{pesan} {nama}!"
+
+# Lambda Function
+kuadrat = lambda x: x ** 2
+
+# Penggunaan
+luas = hitung_luas(10, 5)
+print(f"Luas: {luas}")
+print(sapa("Budi"))
+print(f"Kuadrat 5: {kuadrat(5)}")</pre>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- JAVASCRIPT -->
+            <div class="category-card">
+                <div class="category-title">⚡ JAVASCRIPT</div>
+                <ul class="content-list">
+                    <!-- JS Dasar -->
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-dasar">Dasar</span>
+                            JavaScript Dasar
+                        </div>
+                        <div class="description">Variabel dan tipe data di JS</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'js-dasar')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="js-dasar" class="code-block">// Variabel JavaScript
+let nama = "Budi";
+const umur = 25;
+var kota = "Jakarta";
+
+// Tipe Data
+let angka = 10;
+let desimal = 3.14;
+let isActive = true;
+let hobi = ["membaca", "coding", "game"];
+let person = {
+    nama: "Budi",
+    umur: 25
+};
+
+console.log(`Nama: ${nama}, Umur: ${umur}`);</pre>
+                        </div>
+                    </li>
+
+                    <!-- JS DOM -->
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-menengah">Menengah</span>
+                            Manipulasi DOM
+                        </div>
+                        <div class="description">Mengubah elemen HTML dengan JS</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'js-dom')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="js-dom" class="code-block">// Seleksi Elemen
+const judul = document.getElementById('judul');
+const paragraf = document.querySelector('.paragraf');
+const semuaButton = document.querySelectorAll('button');
+
+// Ubah Konten
+judul.textContent = "Judul Baru";
+judul.style.color = "red";
+judul.classList.add('active');
+
+// Event Listener
+button.addEventListener('click', function() {
+    alert('Tombol diklik!');
+});
+
+// Buat Elemen Baru
+const divBaru = document.createElement('div');
+divBaru.innerHTML = '&lt;p&gt;Elemen Baru&lt;/p&gt;';
+document.body.appendChild(divBaru);</pre>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- PHP DASAR -->
+            <div class="category-card">
+                <div class="category-title">🐘 PHP DASAR</div>
+                <ul class="content-list">
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-dasar">Dasar</span>
+                            PHP Dasar
+                        </div>
+                        <div class="description">Syntax dasar PHP</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'php-dasar')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="php-dasar" class="code-block">&lt;?php
+// Variabel PHP
+$nama = "Budi";
+$umur = 25;
+$tinggi = 175.5;
+
+// Array
+$hobi = array("membaca", "coding", "game");
+$mahasiswa = [
+    "nama" => "Budi",
+    "nim" => "123456"
+];
+
+// Perulangan
+for($i = 0; $i < 5; $i++) {
+    echo "Perulangan ke-$i &lt;br&gt;";
+}
+
+// Kondisi
+if($umur > 17) {
+    echo "Dewasa";
+} else {
+    echo "Anak-anak";
+}
+
+// Fungsi
+function sapa($nama) {
+    return "Halo $nama";
+}
+
+echo sapa("Budi");
+?&gt;</pre>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- DATABASE MYSQL -->
+            <div class="category-card">
+                <div class="category-title">🗄️ MYSQL DASAR</div>
+                <ul class="content-list">
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-menengah">Menengah</span>
+                            Query MySQL
+                        </div>
+                        <div class="description">Perintah dasar SQL</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'mysql-dasar')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="mysql-dasar" class="code-block">-- Membuat Database
+CREATE DATABASE belajar_db;
+
+-- Menggunakan Database
+USE belajar_db;
+
+-- Membuat Tabel
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert Data
+INSERT INTO users (username, email, password) 
+VALUES ('budi', 'budi@email.com', 'rahasia123');
+
+-- Select Data
+SELECT * FROM users;
+SELECT username, email FROM users WHERE id = 1;
+
+-- Update Data
+UPDATE users SET password = 'baru123' WHERE id = 1;
+
+-- Delete Data
+DELETE FROM users WHERE id = 1;</pre>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- PYTHON LANJUTAN -->
+            <div class="category-card">
+                <div class="category-title">🚀 PYTHON MAHIR</div>
+                <ul class="content-list">
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-mahir">Mahir</span>
+                            OOP Python
+                        </div>
+                        <div class="description">Pemrograman Berorientasi Objek</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'python-oop')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="python-oop" class="code-block">class Mahasiswa:
+    # Class variable
+    jumlah_mahasiswa = 0
+    
+    def __init__(self, nama, nim):
+        # Instance variable
+        self.nama = nama
+        self.nim = nim
+        Mahasiswa.jumlah_mahasiswa += 1
+    
+    def perkenalan(self):
+        return f"Nama: {self.nama}, NIM: {self.nim}"
+    
+    @classmethod
+    def total_mahasiswa(cls):
+        return f"Total: {cls.jumlah_mahasiswa}"
+    
+    @staticmethod
+    def universitas():
+        return "Universitas Indonesia"
+
+# Inheritance
+class MahasiswaBaru(Mahasiswa):
+    def __init__(self, nama, nim, angkatan):
+        super().__init__(nama, nim)
+        self.angkatan = angkatan
+    
+    def perkenalan(self):
+        return f"{super().perkenalan()}, Angkatan: {self.angkatan}"
+
+# Penggunaan
+mhs1 = Mahasiswa("Budi", "12345")
+mhs2 = MahasiswaBaru("Ani", "67890", 2024)
+
+print(mhs1.perkenalan())
+print(mhs2.perkenalan())
+print(Mahasiswa.total_mahasiswa())</pre>
+                        </div>
+                    </li>
+
+                    <!-- Python Flask -->
+                    <li class="content-item">
+                        <div class="content-title">
+                            <span class="level-badge level-mahir">Mahir</span>
+                            Web dengan Flask
+                        </div>
+                        <div class="description">Membuat web sederhana dengan Flask</div>
+                        <div style="position: relative;">
+                            <button class="copy-btn" onclick="copyCode(this, 'python-flask')">
+                                <span class="copy-icon">📋</span> °salin°
+                            </button>
+                            <pre id="python-flask" class="code-block">from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+# Route dasar
+@app.route('/')
+def home():
+    return 'Hello, World!'
+
+# Route dengan parameter
+@app.route('/user/&lt;nama&gt;')
+def user(nama):
+    return f'Halo {nama}!'
+
+# Route dengan method POST
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        return f'Login sebagai {username}'
+    return '''
+        &lt;form method="post"&gt;
+            &lt;input type="text" name="username"&gt;
+            &lt;input type="password" name="password"&gt;
+            &lt;button type="submit"&gt;Login&lt;/button&gt;
+        &lt;/form&gt;
+    '''
+
+if __name__ == '__main__':
+    app.run(debug=True)</pre>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- BAGIAN TAMBAHAN: PYTHON UNTUK HACKING (EDUKASI) -->
+        <div class="category-card" style="margin-top: 30px;">
+            <div class="category-title">⚠️ PYTHON UNTUK KEAMANAN (EDUKASI)</div>
+            <ul class="content-list">
+                <li class="content-item">
+                    <div class="content-title">
+                        <span class="level-badge level-mahir">Mahir</span>
+                        Network Scanner Sederhana
+                    </div>
+                    <div class="description">Script untuk scanning port (hanya untuk pembelajaran)</div>
+                    <div style="position: relative;">
+                        <button class="copy-btn" onclick="copyCode(this, 'python-network')">
+                            <span class="copy-icon">📋</span> °salin°
+                        </button>
+                        <pre id="python-network" class="code-block">import socket
+import threading
+from queue import Queue
+
+target = "127.0.0.1"  # localhost
+queue = Queue()
+open_ports = []
+
+def portscan(port):
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex((target, port))
+        if result == 0:
+            open_ports.append(port)
+        sock.close()
+    except:
+        pass
+
+def worker():
+    while not queue.empty():
+        port = queue.get()
+        portscan(port)
+
+def main():
+    # Isi queue dengan port 1-1024
+    for port in range(1, 1025):
+        queue.put(port)
+    
+    # Buat threads
+    threads = []
+    for _ in range(100):
+        thread = threading.Thread(target=worker)
+        threads.append(thread)
+        thread.start()
+    
+    for thread in threads:
+        thread.join()
+    
+    print(f"Port terbuka: {open_ports}")
+
+if __name__ == "__main__":
+    main()</pre>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>🔥 CG CODING GRATIS - Belajar Coding Dari Dasar Sampai Master 🔥</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">© 2026 - Semua kode bisa dicopy dengan klik °salin°</p>
+        </footer>
+    </div>
+
+    <!-- NOTIFIKASI COPY -->
+    <div id="notification" class="notification">✅ Kode berhasil disalin!</div>
+
+    <script>
+        // Fungsi copy code
+        function copyCode(button, elementId) {
+            const codeElement = document.getElementById(elementId);
+            const textToCopy = codeElement.textContent || codeElement.innerText;
+            
+            // Gunakan Clipboard API
+            navigator.clipboard.writeText(textToCopy).then(function() {
+                // Ubah tampilan tombol
+                const originalText = button.innerHTML;
+                button.innerHTML = '<span class="copy-icon">✅</span> °copied°';
+                button.classList.add('copied');
+                
+                // Tampilkan notifikasi
+                const notification = document.getElementById('notification');
+                notification.classList.add('show');
+                
+                // Kembalikan tombol ke semula setelah 2 detik
+                setTimeout(function() {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+                
+                // Sembunyikan notifikasi setelah 2 detik
+                setTimeout(function() {
+                    notification.classList.remove('show');
+                }, 2000);
+                
+            }).catch(function(err) {
+                alert('Gagal menyalin kode: ' + err);
+            });
+        }
+
+        // Efek hover pada label CG CODING GRATIS
+        document.querySelector('.cg-label').addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 200);
+            
+            // Scroll ke atas
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
